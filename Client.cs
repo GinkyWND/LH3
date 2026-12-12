@@ -123,3 +123,24 @@ public class Founder : Entity
     }
 
     public int ClientId { get; private set; }
+        public string Inn { get; private set; } = string.Empty;
+    public string FullName { get; private set; } = string.Empty;
+
+    internal static string ValidInn(string? inn) => InnRules.Ensure(inn, InnRules.PersonLength);
+
+    internal void Update(string inn, string fullName)
+    {
+        Inn = ValidInn(inn);
+        FullName = ValidFullName(fullName);
+        Touch();
+    }
+
+    private static string ValidFullName(string? fullName)
+    {
+        var value = fullName?.Trim() ?? string.Empty;
+        if (value.Length is < 3 or > MaxNameLength)
+            throw new DomainException($"ФИО должно содержать от 3 до {MaxNameLength} символов.");
+        return value;
+    }
+}
+
